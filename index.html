@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Okahandja Football Club</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #1369d6;
+      --success: #8bc34a;
+      --white: #fff;
+      --dark: #222831;
+      --font-family-sans-serif: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-family-heading: "Montserrat", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-family-sans-serif);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--white);
+      text-align: left;
+      background-color: var(--dark);
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-family-heading);
+      color: var(--white);
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: var(--success);
+      text-decoration: none;
+    }
+    
+    img {
+      vertical-align: middle;
+      border-style: none;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .container {
+      width: 100%;
+      padding-right: 15px;
+      padding-left: 15px;
+      margin-right: auto;
+      margin-left: auto;
+    }
+    
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      margin-right: -15px;
+      margin-left: -15px;
+    }
+    
+    .col-12, .col-md-4, .col-md-6, .col-lg-3, .col-lg-5, .col-lg-6, .col-lg-8 {
+        position: relative;
+        width: 100%;
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+    
+    .no-gutters { margin-right: 0; margin-left: 0; }
+    .no-gutters > [class*="col-"] { padding-right: 0; padding-left: 0; }
+    
+    .ml-auto { margin-left: auto !important; }
+    .mx-auto { margin-left: auto !important; margin-right: auto !important; }
+    .text-center { text-align: center !important; }
+    .text-left { text-align: left !important; }
+    .list-unstyled { padding-left: 0; list-style: none; }
+    .align-items-center { align-items: center !important; }
+    .rounded { border-radius: .25rem!important; }
+    .mb-3 { margin-bottom: 1rem !important; }
+    .mb-4 { margin-bottom: 1.5rem !important; }
+    .mb-5 { margin-bottom: 3rem !important; }
+    .mt-5 { margin-top: 3rem !important; }
+
+    /* --- Page Simulation --- */
+    .page {
+      display: none; /* Hide all pages by default */
+    }
+    .page.active {
+      display: block; /* Show only the active page */
+    }
+
+
+    /* Navigation */
+    .top-nav {
+      background: #1a1e25;
+      padding: 0.5rem 10% 0.5rem 1rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .top-nav .nav-brand img { height: 40px; width: auto; }
+    .top-nav .nav-links { list-style: none; margin: 0; padding: 0; display: flex; position: fixed; left: -100%; top: 56px; flex-direction: column; background-color: #1a1e25; width: 100%; text-align: center; transition: 0.3s; box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05); }
+    .top-nav .nav-links.active { left: 0; }
+    .top-nav .nav-links li { margin: 1.5rem 0; }
+    .top-nav .nav-links a { color: rgba(255, 255, 255, 0.7); text-decoration: none; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
+    .top-nav .nav-links a:hover, .top-nav .nav-links a.active { color: var(--white); }
+    .hamburger { display: block; cursor: pointer; }
+    .hamburger .bar { display: block; width: 25px; height: 3px; margin: 5px auto; transition: all 0.3s ease-in-out; background-color: white; }
+    .hamburger.active .bar:nth-child(2) { opacity: 0; }
+    .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    
+    /* Hero Section */
+    .hero { background-size: cover; background-position: center; position: relative; display: flex; align-items: center; }
+    .hero.hero-full { min-height: 100vh; }
+    .hero.hero-small { min-height: 45vh; padding-top: 56px; justify-content: center; text-align: center; }
+    .hero.overlay::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); }
+    .hero .container { position: relative; z-index: 2; }
+    .hero h1 { font-weight: 700; font-size: clamp(2rem, 8vw, 4rem); word-break: break-word; }
+    .hero.hero-small h1 { font-size: clamp(2rem, 8vw, 3.5rem); }
+    .hero p { color: rgba(255, 255, 255, 0.8); }
+
+    /* Button */
+    .btn { display: inline-block; text-transform: uppercase; font-size: clamp(0.75rem, 2.5vw, 0.875rem); font-weight: 900; border: 2px solid transparent; padding: 0.75rem 1.5rem; transition: all 0.3s ease; cursor: pointer; user-select: none; text-align: center; vertical-align: middle;}
+    .btn.btn-primary { color: var(--white); background-color: var(--primary); border-color: var(--primary); }
+    .btn.btn-primary:hover { background-color: transparent; border-color: var(--white); color: var(--white); }
+
+    /* Main Content Sections */
+    main { padding-top: 56px; } /* Add padding to main to offset fixed nav */
+    .site-section { padding: 3rem 1rem; }
+    .bg-dark { background: #1a1e25 !important; }
+    .title-section .heading { font-size: clamp(1.5rem, 6vw, 2rem); margin-bottom: 2rem; }
+    
+    /* Matches Widget & Table */
+    .widget-next-match { border: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 2rem; }
+    .widget-title { padding: 1rem 1.25rem; color: var(--white); background-color: var(--success); }
+    .widget-title h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+    .widget-body { padding: 1.25rem; }
+    .widget-vs { display: flex; align-items: center; text-align: center; flex-direction: column; }
+    .widget-vs .team-1, .widget-vs .team-2 { flex: 1; }
+    .widget-vs img { max-width: 80px; margin: 0 auto; }
+    .widget-vs h3 { font-size: clamp(0.9rem, 4vw, 1.1rem); }
+    .widget-vs .vs > span { display: inline-block; font-size: 0.75rem; background: var(--success); padding: 5px 20px; border-radius: 30px; margin: 1rem; }
+    .widget-vs-contents h4 { color: var(--success); font-size: 1rem; }
+    .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .custom-table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    .custom-table thead th { background: var(--primary); color: var(--white); border: none; padding: 0.75rem; font-size: clamp(0.75rem, 2.5vw, 0.9rem); }
+    .custom-table tbody td { border: none; border-bottom: 1px solid rgba(255, 255, 0.1); padding: 0.75rem; font-size: clamp(0.75rem, 2.5vw, 0.9rem); }
+    .custom-table tbody tr:last-child td { border: none; }
+
+    /* News & Blog Entries */
+    .latest-news { padding: 3rem 0; }
+    .post-entry { position: relative; overflow: hidden; margin-bottom: 1rem; }
+    .post-entry::before { content: ""; width: 0; height: 5px; position: absolute; bottom: 0; left: 0; transition: .3s all ease; background-color: var(--success); z-index: 2; }
+    .post-entry:hover::before { width: 100%; }
+    .post-entry .caption { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); }
+    .post-entry .caption-inner { padding: 1rem; }
+    .post-entry .caption-inner h3 { font-size: clamp(0.9rem, 4vw, 1rem); font-weight: 700; color: var(--white); }
+    
+    .custom-media { display: flex; flex-direction: column; margin-bottom: 2rem; }
+    .custom-media .img { margin-bottom: 1rem; flex-shrink: 0; }
+    .custom-media .text .meta { color: rgba(255, 255, 255, 0.5); font-size: 0.8rem; }
+    .custom-media .text h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .custom-media .text h3 a { color: var(--white); }
+
+    /* Contact Form */
+    .contact-form .form-group { margin-bottom: 1.5rem; }
+    .contact-form .form-control { display: block; width: 100%; padding: .75rem 1rem; font-size: 1rem; font-weight: 400; line-height: 1.5; color: var(--white); background-color: #1a1e25; background-clip: padding-box; border: 1px solid rgba(255,255,255,0.1); border-radius: .25rem; transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out; }
+    .contact-form .form-control:focus { color: var(--white); background-color: #1a1e25; border-color: var(--primary); outline: 0; box-shadow: 0 0 0 0.2rem rgba(13, 12, 181, 0.25); }
+    .contact-form .form-control::placeholder { color: rgba(255, 255, 255, 0.7); }
+
+    /* Footer */
+    .footer-section { padding: 3rem 1rem; font-size: 0.9rem; background: #1a1e25; color: var(--white); }
+    .footer-logo { max-width: 100px; margin: 0 auto 1.5rem; }
+    .footer-section .widget { margin-bottom: 2rem; }
+    .footer-section .widget h3 { color: var(--white); font-size: 1.1rem; margin-bottom: 1rem; }
+    .footer-section .widget .links li a { color: var(--white); }
+    .footer-section .widget .links li a:hover { color: var(--success); }
+    .social-icons a { display: inline-block; margin: 0 10px; color: var(--white); transition: color 0.3s ease; }
+    .social-icons a:hover { color: var(--success); }
+    .social-icons svg { width: 24px; height: 24px; fill: currentColor; }
+
+    /* --- RESPONSIVE ADJUSTMENTS --- */
+    @media (min-width: 576px) {
+      .widget-vs { flex-direction: row; }
+      .site-section { padding: 4rem 0; }
+      .container { padding-right: 20px; padding-left: 20px; }
+    }
+    
+    @media (min-width: 768px) {
+        .custom-media { flex-direction: row; }
+        .custom-media .img { width: 150px; margin-right: 1.5rem; margin-bottom: 0; }
+        .col-md-4 { flex: 0 0 33.33333%; max-width: 33.33333%; }
+        .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+    }
+    
+    @media (min-width: 992px) {
+        .top-nav { padding: 0.5rem 10% 0.5rem 1.5rem; }
+        .top-nav .nav-links { position: static; flex-direction: row; width: auto; background-color: transparent; box-shadow: none; }
+        .top-nav .nav-links li { margin: 0 0 0 2rem; }
+        .hamburger { display: none; }
+        .col-lg-3 { flex: 0 0 25%; max-width: 25%; }
+        .col-lg-5 { flex: 0 0 41.66667%; max-width: 41.66667%; }
+        .col-lg-6 { flex: 0 0 50%; max-width: 50%; }
+        .col-lg-8 { flex: 0 0 66.66667%; max-width: 66.66667%; }
+    }
+
+    /* Ultra-narrow screen adjustments */
+    @media (max-width: 320px) {
+        body { font-size: 0.9rem; }
+        .top-nav { padding: 0.5rem; }
+        .top-nav .nav-brand img { height: 35px; }
+        .widget-vs img { max-width: 60px; }
+        .site-section { padding: 2rem 0.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="top-nav">
+    <a href="#" class="nav-brand nav-item" data-target="home">
+        <img src="ofc.jpeg" alt="Okahandja FC Logo">
+    </a>
+    <div class="hamburger">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="nav-item active" data-target="home">Home</a></li>
+      <li><a href="#" class="nav-item" data-target="matches">Matches</a></li>
+      <li><a href="#" class="nav-item" data-target="about">About Us</a></li>
+      <li><a href="#" class="nav-item" data-target="news">News</a></li>
+      <li><a href="#" class="nav-item" data-target="blog">Blog</a></li>
+      <li><a href="#" class="nav-item" data-target="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- ======= Home Page ======= -->
+    <div id="home" class="page active">
+      <header class="hero hero-full overlay" style="background-image: url('ofc11.jpeg');">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-5 ml-auto">
+              <h1>OKAHANDJA FOOTBALL CLUB</h1>
+              <p>From Garden Town to Greatness. Motto: “Discipline. Unity. Progress.”</p>
+              <p>
+                <a href="#" class="btn btn-primary nav-item" data-target="about">Learn More</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="site-section bg-dark">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="widget-next-match">
+                <div class="widget-title"><h3>Next Match</h3></div>
+                <div class="widget-body">
+                  <div class="widget-vs">
+                    <div class="team-1">
+                      <img src="ofc.jpeg" alt="Okahandja FC Logo">
+                      <h3>Okahandja FC</h3>
+                    </div>
+                    <div class="vs"><span>VS</span></div>
+                    <div class="team-2">
+                      <img src="https://img.freepik.com/free-vector/modern-sports-logo-template-with-flat-design_23-2147946064.jpg?w=120" alt="Visiting Team Logo">
+                      <h3>Visiting Team</h3>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-center widget-vs-contents">
+                  <h4>Namibia Premier League</h4>
+                  <p>
+                    <span class="d-block">Saturday, Nov 15th, 2025 - 3:00 PM</span>
+                    <strong class="text-primary">Okahandja Stadium</strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="widget-next-match">
+                <div class="widget-title"><h3>League Standings</h3></div>
+                <div class="table-responsive">
+                  <table class="custom-table">
+                    <thead><tr><th>P</th><th>Team</th><th>W</th><th>D</th><th>L</th><th>PTS</th></tr></thead>
+                    <tbody>
+                      <tr><td>1</td><td><strong class="text-white">Okahandja FC</strong></td><td>22</td><td>3</td><td>2</td><td>140</td></tr>
+                      <tr><td>2</td><td><strong class="text-white">Windhoek Stars</strong></td><td>22</td><td>3</td><td>2</td><td>140</td></tr>
+                      <tr><td>3</td><td><strong class="text-white">Coastal Heroes</strong></td><td>22</td><td>3</td><td>2</td><td>140</td></tr>
+                      <tr><td>4</td><td><strong class="text-white">Desert Lions</strong></td><td>22</td><td>3</td><td>2</td><td>140</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+      <section class="site-section">
+        <div class="container">
+          <div class="row"><div class="col-12 title-section"><h2 class="heading">About Our Club</h2></div></div>
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <h3>Club Profile</h3>
+              <p>Founded in 1999, Okahandja Football Club is a community-based organization dedicated to uplifting football in Namibia's Garden Town. We focus on developing young talent and empowering our community through the beautiful game.</p>
+            </div>
+            <div class="col-lg-6">
+              <img src="ofc6.jpg" alt="Team celebrating" class="rounded">
+            </div>
+          </div>
+        </div>
+      </section>
+  
+      <section class="latest-news bg-dark">
+        <div class="container">
+          <div class="row"><div class="col-12 title-section"><h2 class="heading">Latest News</h2></div></div>
+          <div class="row no-gutters">
+            <div class="col-md-4"><div class="post-entry"><a href="#"><img src="ofc5.jpg" alt="Soccer ball"></a><div class="caption"><div class="caption-inner"><h3>Okahandja FC Launches "Project Vision 30"</h3></div></div></div></div>
+            <div class="col-md-4"><div class="post-entry"><a href="#"><img src="ofc3.jpg" alt="Ball on field"></a><div class="caption"><div class="caption-inner"><h3>Youth Academy Trials See Record Turnout</h3></div></div></div></div>
+            <div class="col-md-4"><div class="post-entry"><a href="#"><img src="ofc.jpg" alt="Stadium"></a><div class="caption"><div class="caption-inner"><h3>Women's Team Secures Victory in Opener</h3></div></div></div></div>
+          </div>
+        </div>
+      </section>
+  
+      <section class="site-section">
+        <div class="container">
+          <div class="row"><div class="col-12 title-section"><h2 class="heading">Our Blog</h2></div></div>
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="custom-media">
+                <div class="img"><img src="https://img.freepik.com/free-photo/people-playing-football-together_23-2149307403.jpg?w=600" alt="Players training"></div>
+                <div class="text"><span class="meta">Oct 20, 2025</span><h3><a href="#">The Importance of Grassroots Development</a></h3><p>Exploring how our focus on young talent is shaping Namibian football.</p></div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="custom-media">
+                <div class="img"><img src="ofc.jpeg" alt="Players in match"></div>
+                <div class="text"><span class="meta">Oct 18, 2025</span><h3><a href="#">More Than a Game: Our Community Impact</a></h3><p>A look into how our club's activities extend beyond the pitch.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ======= Matches Page ======= -->
+    <div id="matches" class="page">
+        <header class="hero hero-small overlay" style="background-image: url('ofc16.jpeg');">
+            <div class="container"><div class="row"><div class="col-12"><h1>Matches</h1></div></div></div>
+        </header>
+        <section class="site-section">
+            <div class="container">
+            <div class="row mb-5"><div class="col-12 title-section text-center"><h2 class="heading">Fixtures & Standings</h2></div></div>
+            <div class="row">
+                <div class="col-lg-6">
+                <div class="widget-next-match">
+                    <div class="widget-title"><h3>Next Match</h3></div>
+                    <div class="widget-body">
+                    <div class="widget-vs">
+                        <div class="team-1"><img src="ofc.jpeg" alt="Okahandja FC Logo"><h3>Okahandja FC</h3></div>
+                        <div class="vs"><span>VS</span></div>
+                        <div class="team-2"><img src="https://img.freepik.com/free-vector/modern-sports-logo-template-with-flat-design_23-2147946064.jpg?w=120" alt="Visiting Team Logo"><h3>Visiting Team</h3></div>
+                    </div>
+                    </div>
+                    <div class="text-center widget-vs-contents">
+                    <h4>Namibia Premier League</h4>
+                    <p class="mb-5"><span class="d-block">Saturday, Nov 15th, 2025 - 3:00 PM</span><strong class="text-primary">Okahandja Stadium</strong></p>
+                    </div>
+                </div>
+                </div>
+                <div class="col-lg-6">
+                <div class="widget-next-match">
+                    <div class="widget-title"><h3>League Standings</h3></div>
+                    <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead><tr><th>P</th><th>Team</th><th>W</th><th>D</th><th>L</th><th>PTS</th></tr></thead>
+                        <tbody>
+                        <tr><td>1</td><td><strong>Okahandja FC</strong></td><td>22</td><td>3</td><td>2</td><td>140</td></tr>
+                        <tr><td>2</td><td><strong>Windhoek Stars</strong></td><td>22</td><td>3</td><td>2</td><td>140</td></tr>
+                        <tr><td>3</td><td><strong>Coastal Heroes</strong></td><td>22</td><td>3</td><td>2</td><td>140</td></tr>
+                        <tr><td>4</td><td><strong>Desert Lions</strong></td><td>22</td><td>3</td><td>2</td><td>140</td></tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ======= About Us Page ======= -->
+    <div id="about" class="page">
+        <header class="hero hero-small overlay" style="background-image: url('ofc17.jpeg');">
+            <div class="container"><div class="row"><div class="col-12"><h1>About Us</h1></div></div></div>
+        </header>
+        <section class="site-section">
+            <div class="container">
+                <div class="row mb-5"><div class="col-12 title-section text-center"><h2 class="heading">Our Story</h2></div></div>
+                <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h3 class="mb-3">Club Profile</h3>
+                    <p>Okahandja Football Club is a community-based sports organization founded in 1999 with the vision to uplift football in the Garden Town of Namibia. The club focuses on developing young talent, promoting discipline, and empowering both men and women through football.</p>
+                    <p>Driven by passion and structure, Okahandja FC provides opportunities for youth players to grow from grassroots to elite level, aiming to build a sustainable football culture rooted in excellence, unity, and community pride.</p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="ofc12.jpeg" alt="Team celebrating" class="img-fluid rounded">
+                </div>
+                </div>
+                <div class="row mt-5">
+                <div class="col-md-6">
+                    <h3 class="mb-3">Our Vision</h3>
+                    <p>To be a leading football club in Namibia that empowers youth, promotes gender equality, and sets the standard for professionalism, discipline, and community development.</p>
+                </div>
+                <div class="col-md-6">
+                    <h3 class="mb-3">Our Mission</h3>
+                    <ul style="list-style-type: disc; padding-left: 20px;">
+                    <li>To develop talented and disciplined players through structured training programs.</li>
+                    <li>To create equal opportunities for both men’s and women’s football.</li>
+                    <li>To establish a football academy that nurtures youth from U10 to U20.</li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ======= News Page ======= -->
+    <div id="news" class="page">
+        <header class="hero hero-small overlay" style="background-image: url('ofc.jpg');">
+            <div class="container"><div class="row"><div class="col-12"><h1>Latest News</h1></div></div></div>
+        </header>
+        <section class="latest-news site-section">
+            <div class="container">
+                <div class="row no-gutters">
+                <div class="col-md-4"><div class="post-entry"><a href="#"><img src="ofc5.jpg" alt="Soccer ball"></a><div class="caption"><div class="caption-inner"><h3>Okahandja FC Launches "Project Vision 30"</h3></div></div></div></div>
+                <div class="col-md-4"><div class="post-entry"><a href="#"><img src="ofc3.jpg" alt="Ball on field"></a><div class="caption"><div class="caption-inner"><h3>Youth Academy Trials See Record Turnout</h3></div></div></div></div>
+                <div class="col-md-4"><div class="post-entry"><a href="#"><img src="ofc.jpg" alt="Stadium"></a><div class="caption"><div class="caption-inner"><h3>Women's Team Secures Victory in Opener</h3></div></div></div></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ======= Blog Page ======= -->
+    <div id="blog" class="page">
+        <header class="hero hero-small overlay" style="background-image: url('ofc15.jpeg');">
+            <div class="container"><div class="row"><div class="col-12"><h1>Our Blog</h1></div></div></div>
+        </header>
+        <section class="site-section">
+            <div class="container">
+                <div class="row mb-5"><div class="col-12 title-section text-center"><h2 class="heading">From the Dugout</h2></div></div>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="custom-media">
+                            <div class="img"><img src="ofc14.jpeg" alt="Image" class="img-fluid"></div>
+                            <div class="text">
+                                <span class="meta">Oct 20, 2025</span>
+                                <h3 class="mb-4"><a href="#">The Importance of Grassroots Development</a></h3>
+                                <p>Exploring how Okahandja FC's focus on young talent is shaping the future of Namibian football and building character in our community.</p>
+                                <p><a href="#">Read more</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="custom-media">
+                            <div class="img"><img src="ofc13.jpeg" alt="Image" class="img-fluid"></div>
+                            <div class="text">
+                                <span class="meta">Oct 18, 2025</span>
+                                <h3 class="mb-4"><a href="#">More Than a Game: Our Community Impact</a></h3>
+                                <p>A look into how our club's activities extend beyond the pitch, fostering unity and pride throughout the Garden Town.</p>
+                                <p><a href="#">Read more</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- ======= Contact Page ======= -->
+    <div id="contact" class="page">
+        <header class="hero hero-small overlay" style="background-image: url('ofc19.jpeg');">
+            <div class="container"><div class="row"><div class="col-12"><h1>Contact Us</h1></div></div></div>
+        </header>
+        <section class="site-section">
+            <div class="container">
+              <div class="row mb-5"><div class="col-12 title-section text-center"><h2 class="heading">Get in Touch</h2></div></div>
+              <div class="row">
+                  <div class="col-lg-8 mx-auto">
+                      <form action="#" method="post" class="contact-form text-left">
+                          <div class="row">
+                              <div class="col-md-6 form-group">
+                                  <input type="text" class="form-control" id="fname" placeholder="First Name" required>
+                              </div>
+                              <div class="col-md-6 form-group">
+                                  <input type="text" class="form-control" id="lname" placeholder="Last Name" required>
+                              </div>
+                          </div>
+                          <div class="form-group">
+                              <input type="email" class="form-control" id="email" placeholder="Email Address" required>
+                          </div>
+                          <div class="form-group">
+                              <input type="text" class="form-control" id="subject" placeholder="Subject" required>
+                          </div>
+                          <div class="form-group">
+                              <textarea class="form-control" id="message" cols="30" rows="7" placeholder="Write your message here." required></textarea>
+                          </div>
+                          <div class="form-group text-center">
+                              <input type="submit" value="Send Message" class="btn btn-primary">
+                          </div>
+                      </form>
+                  </div>
+              </div>
+              <div class="row text-center mt-5">
+                  <div class="col-12">
+                      <div class="mb-5">
+                          <h4>Mailing Address</h4>
+                          <p>P.O. Box 1323, Okahandja, Namibia</p>
+                      </div>
+                      <div>
+                          <h4>Follow Us</h4>
+                          <p>
+                              <a href="#" style="margin: 0 10px;">Facebook</a> |
+                              <a href="#" style="margin: 0 10px;">Twitter</a> |
+                              <a href="#" style="margin: 0 10px;">Instagram</a>
+                          </p>
+                      </div>
+                  </div>
+              </div>
+            </div>
+          </section>
+    </div>
+  </main>
+
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row text-center"><div class="col-12 mb-4"><img src="ofc.jpeg" alt="Okahandja FC Logo" class="footer-logo"></div></div>
+      <div class="row">
+        <div class="col-lg-3 col-md-6"><div class="widget"><h3>News</h3><ul class="list-unstyled links"><li><a href="#" class="nav-item" data-target="news">All News</a></li><li><a href="#">Club News</a></li></ul></div></div>
+        <div class="col-lg-3 col-md-6"><div class="widget"><h3>Information</h3><ul class="list-unstyled links"><li><a href="#" class="nav-item" data-target="about">About Us</a></li><li><a href="#">Sponsorship</a></li></ul></div></div>
+        <div class="col-lg-3 col-md-6"><div class="widget"><h3>Matches</h3><ul class="list-unstyled links"><li><a href="#" class="nav-item" data-target="matches">Standings</a></li><li><a href="#">Fixtures</a></li></ul></div></div>
+        <div class="col-lg-3 col-md-6">
+          <div class="widget">
+            <h3>Social</h3>
+            <div class="social-icons">
+              <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+              <a href="#" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06c0 5.52 4.5 10.02 10 10.02s10-4.5 10-10.02C22 6.53 17.5 2.04 12 2.04zM13.5 19v-6.5h2.5l.4-3h-2.9V8.2c0-.9.2-1.5 1.5-1.5h1.6V4.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V19h3z"/></svg></a>
+              <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.441 1.441 1.441 1.441-.645 1.441-1.441-.645-1.44-1.441-1.44z"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-5"><div class="col-12 text-center"><p>Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved</p></div></div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const hamburger = document.querySelector(".hamburger");
+      const navLinks = document.querySelector(".nav-links");
+      const navItems = document.querySelectorAll(".nav-item");
+      const pages = document.querySelectorAll(".page");
+
+      // Function to switch pages
+      function showPage(targetId) {
+        // Hide all pages
+        pages.forEach(page => {
+          page.classList.remove("active");
+        });
+
+        // Show the target page
+        const targetPage = document.getElementById(targetId);
+        if (targetPage) {
+          targetPage.classList.add("active");
+        }
+
+        // Update active state in navigation
+        const allNavItems = document.querySelectorAll('.nav-item');
+        allNavItems.forEach(item => {
+          item.classList.remove("active");
+          if (item.dataset.target === targetId) {
+            item.classList.add("active");
+          }
+        });
+
+        // Scroll to top of the page
+        window.scrollTo(0, 0);
+      }
+
+      // --- Event Listeners ---
+
+      // Toggle mobile navigation
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        navLinks.classList.toggle("active");
+      });
+
+      // Handle navigation item clicks on all nav items (including footer and body)
+      const allNavItems = document.querySelectorAll('.nav-item');
+      allNavItems.forEach(link => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault(); // Prevent default link behavior
+          const targetId = link.dataset.target;
+          showPage(targetId);
+
+          // Close mobile navigation after click
+          if (hamburger.classList.contains("active")) {
+            hamburger.classList.remove("active");
+            navLinks.classList.remove("active");
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
